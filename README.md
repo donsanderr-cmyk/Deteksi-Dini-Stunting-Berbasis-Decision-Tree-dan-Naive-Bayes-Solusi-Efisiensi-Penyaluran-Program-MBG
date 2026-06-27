@@ -1,43 +1,43 @@
-# Analisis Klasifikasi Status Gizi Balita untuk Penargetan Program Makan Bergizi Gratis (MBG)
+# Analisis Klasifikasi Status Gizi Balita untuk Program MBG
 
-[![Python](https://img.shields.io/badge/Python-3.x-blue.svg)](https://www.python.org/)
-[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Model-orange.svg)](https://scikit-learn.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+Proyek ini merupakan implementasi *Machine Learning* untuk mengklasifikasikan status gizi balita guna mendukung efisiensi penargetan **Program Makan Bergizi Gratis (MBG)**.
 
-## Deskripsi Proyek
-Proyek ini dikembangkan sebagai bagian dari tugas mata kuliah **Machine Learning**. Fokus utama penelitian ini adalah membangun model klasifikasi prediktif untuk menentukan status gizi balita (`normal`, `stunted`, `severely stunted`, `tinggi`) berdasarkan parameter antropometri. 
+## 📋 Deskripsi Proyek
+Penelitian ini membangun model prediktif berbasis antropometri (usia, jenis kelamin, tinggi badan) untuk mengkategorikan status gizi menjadi: **Normal, Stunted, Severely Stunted,** dan **Tinggi**. Hasil model berfungsi sebagai *Decision Support System* untuk memastikan intervensi nutrisi lebih tepat sasaran.
 
-Tujuan strategis dari model ini adalah menyediakan instrumen pendukung keputusan (*Decision Support System*) untuk meningkatkan efektivitas penargetan **Program Makan Bergizi Gratis (MBG)** agar lebih tepat sasaran dan berbasis data (*data-driven*).
+## 👤 Identitas
+* **Penulis:** Akbar Syafaat
+* **NIM:** 103232430033
+* **Mata Kuliah:** Machine Learning
+* **Tanggal:** 27-Juni-2026
+## 🛠 Metodologi
+1. **Preprocessing:** Pembersihan data dan *Label Encoding* untuk variabel kategorikal.
+2. **Pemodelan:** Perbandingan algoritma:
+   - **Decision Tree Classifier** (Interpretabilitas tinggi).
+   - **Gaussian Naive Bayes** (Baseline model probabilistik).
+3. **Optimasi:** *Hyperparameter Tuning* dengan `GridSearchCV` (5-fold cross-validation).
 
-## Informasi Mahasiswa
-*   **Nama:** Akbar Syafaat
-*   **NIM:** 103232430033
-*   **Institusi:** Telkom University Purwokerto
-
-## Metodologi
-1.  **Data Preprocessing**: Transformasi data kategorikal ke numerik menggunakan *Label Encoding*.
-2.  **Pemodelan**: Perbandingan performa antara algoritma **Decision Tree Classifier** dan **Gaussian Naive Bayes**.
-3.  **Hyperparameter Tuning**: Optimasi model menggunakan `GridSearchCV` (5-fold cross-validation) untuk menemukan `max_depth` optimal.
-4.  **Evaluasi**: Analisis performa berdasarkan akurasi, *precision*, *recall*, dan *f1-score*.
-
-## Hasil Evaluasi
-Model **Decision Tree** menunjukkan superioritas performa dibandingkan model *baseline* dengan akurasi yang sangat tinggi.
+## 📊 Hasil Evaluasi
+Model *Decision Tree* menunjukkan performa superior dengan rincian sebagai berikut:
 
 | Algoritma | Akurasi (%) |
 | :--- | :--- |
-| **Decision Tree** | **99.90%** |
-| Naive Bayes | 54.79% |
+| **Decision Tree** | **99,90%** |
+| Naive Bayes | 54,79% |
 
-## Implikasi Kebijakan (Insight MBG)
-*   **Presisi Identifikasi**: Deteksi dini balita berisiko *stunting* dengan akurasi 99.90%.
-*   **Transparansi Aturan**: Memberikan kriteria objektif (berdasarkan usia & tinggi badan) yang mudah diimplementasikan oleh petugas lapangan.
-*   **Efisiensi Anggaran**: Meminimalisir kesalahan penargetan (*misclassification*), sehingga bantuan nutrisi diprioritaskan bagi yang benar-benar membutuhkan.
+## 💡 Implikasi Strategis
+* **Presisi:** Akurasi tinggi memungkinkan deteksi dini yang akurat.
+* **Transparansi:** Aturan *Decision Tree* dapat dijadikan SOP lapangan yang objektif.
+* **Efisiensi:** Mengoptimalkan alokasi anggaran dengan meminimalisir kesalahan target (*misclassification*).
 
-## Struktur Repositori
-```text
-├── data/                  # Dataset balita (CSV)
-├── notebooks/             # Jupyter Notebook analisis utama
-├── src/                   # Modul skrip pendukung (opsional)
-├── .gitignore             # File yang diabaikan oleh Git
-├── README.md              # Dokumentasi proyek
-└── requirements.txt       # Daftar pustaka yang diperlukan
+## 📐 Kriteria Logika Model
+Deduksi dari struktur *Decision Tree*:
+* **Severely Stunted:** (Tinggi $\le 87,25$ cm AND Usia $\le 23,5$ bulan) OR (Tinggi $\le 77,25$ cm).
+* **Stunted:** (Tinggi $\le 87,25$ cm AND Usia $> 23,5$ bulan) OR (Tinggi $\le 78,55$ cm).
+
+## 🔗 Akses Eksperimen
+Kode sumber dan analisis lengkap dapat diakses di Google Colab:
+[Klik di sini untuk melihat Notebook](https://colab.research.google.com/drive/1JuTuZqqcszcJc8D4VrEb39i31w2S0oSI?usp=sharing)
+
+---
+*Dibuat untuk keperluan akademik mata kuliah Machine Learning.*
